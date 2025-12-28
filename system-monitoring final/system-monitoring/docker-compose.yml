@@ -1,0 +1,36 @@
+services:
+  collector:
+    build:
+      context: .
+      dockerfile: Dockerfile.collector
+    container_name: sysmon-collector
+    volumes:
+      - ./scripts:/app/scripts:ro
+      - ./logs:/app/logs
+    working_dir: /app
+    command: ["bash", "-c", "while true; do ./scripts/collect_metrics.sh && ./scripts/check_alerts.sh; sleep 30; done"]
+
+  reporter:
+    image: bash:5.2
+    container_name: sysmon-reporter
+    volumes:
+      - ./reporting:/app/reporting:ro
+      - ./logs:/app/logs:ro
+      - ./reports:/app/reports
+    working_dir: /app
+    command: ["bash", "-c", "while true; do ./reporting/generate_report.sh || true; sleep 300; done"]
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.nginx
+    container_name: sysmon-web
+    depends_on:
+      - reporter
+    volumes:
+      - ./web:/var/www/html:ro
+      - ./reports:/var/www/reports:ro
+      - ./logs:/var/www/logs:ro
+    ports:
+      - "8080:80"
+    restart: unless-stopped

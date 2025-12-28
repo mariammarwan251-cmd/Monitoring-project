@@ -1,0 +1,15 @@
+FROM bash:5.2
+
+# Install basic system utilities needed for metrics collection
+# Note: grep and sed are already in Alpine base, awk is provided by gawk
+RUN apk add --no-cache \
+    procps \
+    coreutils \
+    gawk \
+    bc
+
+# Verify awk is available (gawk provides awk command)
+RUN awk --version || (ln -s /usr/bin/gawk /usr/bin/awk || true)
+
+# Create working directory
+WORKDIR /app

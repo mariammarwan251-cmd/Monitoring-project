@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>System Monitoring Report</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 20px; background: #fafafa; }
+      h1, h2 { color: #333; }
+      .summary { margin-bottom: 20px; }
+      .summary ul { list-style: none; padding-left: 0; }
+      .summary li { margin-bottom: 4px; }
+      pre {
+        background: #f5f5f5;
+        padding: 10px;
+        border-radius: 4px;
+        overflow-x: auto;
+        border: 1px solid #ddd;
+      }
+      .section { margin-bottom: 24px; }
+      .badge { display: inline-block; padding: 2px 6px; border-radius: 3px; font-size: 11px; }
+      .badge-ok { background: #d4edda; color: #155724; }
+      .badge-warn { background: #fff3cd; color: #856404; }
+      .badge-crit { background: #f8d7da; color: #721c24; }
+    </style>
+  </head>
+  <body>
+    <!--
+      This is a reusable HTML template for system reports.
+      The bash script generate_report.sh currently writes its own HTML,
+      but this file documents the intended structure and styling.
+    -->
+    <h1>System Monitoring Report</h1>
+    <p>This file is a base template used as a design reference for generated reports.</p>
+  </body>
+</html>
